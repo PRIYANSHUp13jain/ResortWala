@@ -1,0 +1,97 @@
+<%layout("layouts/boilerplate.ejs")-%>
+<body>
+  <div class="row">
+    <div class="col-8 offset-2">
+      <br />
+      <h3>Create a New Listing</h3>
+      <!-- yaha par bootstrap ki validation ko use kar rahe instead of browser validation 
+      using novalidate(which cancles browser's default validation) and adds a  class=needs-validation -->
+      <!--  enctype="multipart/form-data"  iss functionality se hum form se hum files ke form me data send kar sakte he -->
+      <form
+        method="POST"
+        action="/listings"
+        novalidate
+        class="needs-validation"
+        enctype="multipart/form-data"
+      >
+        <!-- ab success or failure msg show karne ke liye hum bootstrap ka feature
+        use karenge in which hum ek div with a class add karnege named
+        valid-feedback is class me hum apna success failure ka msg add karenge -->
+        <div class="mb-3">
+          <label for="title" class="form-label">Title</label>
+          <input
+            type="text"
+            name="listing[title]"
+            placeholder="Add a catchy title"
+            class="form-control"
+            id="title"
+            required
+          />
+          <div class="valid-feedback">Title Looks Good!</div>
+          <div class="invalid-feedback">Title should be valid</div>
+        </div>
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea
+            name="listing[description]"
+            class="form-control"
+            id="description"
+            required
+          ></textarea>
+          <div class="invalid-feedback">Please enter a valid description</div>
+        </div>
+        <div class="mb-3">
+          <label for="image" class="form-label">Upload Listing image</label>
+          <input
+            type="file"
+            name="listing[image]"
+            class="form-control"
+            id="image"
+            required
+          />
+        </div>
+        <div class="row">
+          <div class="mb-3 col-md-4">
+            <label for="price" class="form-label">Price</label>
+            <input
+              name="listing[price]"
+              placeholder="1200"
+              class="form-control"
+              id="price"
+              required
+            />
+            <div class="valid-feedback">Price Looks Good!</div>
+            <div class="invalid-feedback">Price should be valid</div>
+          </div>
+          <div class="mb-3 col-md-8">
+            <label for="country" class="form-label">Country</label>
+            <input
+              type="text"
+              name="listing[country]"
+              placeholder="INDIA"
+              class="form-control"
+              id="country"
+              required
+            />
+            <div class="invalid-feedback">country should be valid</div>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="location" class="form-label">Location</label>
+          <input
+            type="text"
+            name="listing[location]"
+            placeholder="KUCHROD,DIST MANDSAUR, MADHYA PRADESH"
+            class="form-control"
+            id="location"
+            required
+          />
+          <div class="invalid-feedback">Location should be valid</div>
+        </div>
+        <button class="btn btn-dark add-btn">Add</button>
+        <br />
+        <br />
+      </form>
+    </div>
+  </div>
+</body>
