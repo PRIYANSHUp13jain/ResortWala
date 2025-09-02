@@ -9,8 +9,8 @@ if(process.env.NODE_ENV!="production"){
 const express=require("express");
 const app=express();
 const mongoose=require("mongoose");
-// const MONGO_URL="mongodb://127.0.0.1:27017/Resort";
-const dbUrl=process.env.ATLASDB_URL;
+const dbUrl="mongodb://127.0.0.1:27017/Resort";
+// const dbUrl=process.env.ATLASDB_URL;
 
 
 
@@ -35,20 +35,19 @@ const {listingSchema,reviewSchema}=require("./schema.js");
 //requiring express session
 const session=require("express-session");
 
-const MongoStore = require('connect-mongo');//express session by default ek local storage use karta he isiliye we are using mongo session store
-const store=MongoStore.create({
-    mongoUrl:dbUrl,
-    crypto: {
-      secret: process.env.SECRET
-    },
-    touchAfter:24*3600
-})
+// const MongoStore = require('connect-mongo');//express session by default ek local storage use karta he isiliye we are using mongo session store
+// const store=MongoStore.create({
+//     mongoUrl:dbUrl,
+//     crypto: {
+//       secret: process.env.SECRET
+//     },
+//     touchAfter:24*3600
+// })
 
-store.on("error",()=>{
-    console.log("Mongo session store");
-})
+// store.on("error",()=>{
+//     console.log("Mongo session store");
+// })
 const sessionOptions={
-    store,
     secret:process.env.SECRET,
     resave:false,
     saveUninitialized:true,
